@@ -193,7 +193,7 @@ export default function RsvpSection({
           </div>
           <h3 className="rsvp-title">¿Nos acompañás a festejar?</h3>
           <p className="rsvp-subtitle">
-            El título se celebra una sola vez en la vida. Como el lugar se abona por persona, te pedimos por favor que nos confirmes tu asistencia. Completá tus datos y elegí a quién avisarle por WhatsApp.
+            El título se celebra una sola vez en la vida. Completá tus datos y elegí a quién avisarle por WhatsApp para ayudarnos a organizar esta noche especial.
           </p>
 
           <div className="rsvp-important-note" role="note">
@@ -201,7 +201,7 @@ export default function RsvpSection({
               <strong>📍 Nuevo lugar de la cena:</strong> Canchas de fútbol Pulsen, Necochea.
             </p>
             <p>
-              <strong>💛 Confirmación:</strong> Como el lugar se cobra por persona, necesitamos tu confirmación para poder organizarnos mejor.
+              <strong>💛 Confirmación:</strong> Como el lugar se cobra por persona, te pedimos por favor que confirmes tu asistencia así podemos organizarnos mejor. ¡Muchas gracias!
             </p>
             <p>
               <strong>🥂 Bebida:</strong> ¡Por favor recordá llevar lo que vas a tomar!

@@ -109,7 +109,7 @@ export default function TimeSimulator({
                 onClick={onSimulateNearExamZero}
               >
                 <Sparkles size={16} />
-                <span>1. Probar CERO de Examen (5s y Confeti Celeste)</span>
+                <span>1. Probar CERO de Examen (5s y Confeti Festivo)</span>
               </button>
 
               <button

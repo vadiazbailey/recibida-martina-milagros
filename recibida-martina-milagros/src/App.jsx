@@ -4,6 +4,7 @@ import StageHeader from './components/StageHeader';
 import CountdownDisplay from './components/CountdownDisplay';
 import EventDetails from './components/EventDetails';
 import RsvpSection from './components/RsvpSection';
+import SpotifyMusicSection from './components/SpotifyMusicSection';
 import TimeSimulator from './components/TimeSimulator';
 import {
   DEFAULT_CONFIG,
@@ -18,6 +19,7 @@ import {
   playCelebrationChime
 } from './utils/confetti';
 import './App.css';
+import DressCode from './components/DressCode';
 
 function App() {
   // Configurable hours (defaults: 12:00 for exam, 21:30 for party)
@@ -216,8 +218,11 @@ function App() {
       </div>
 
       <main className="invitation-wrapper">
-        {/* Brand identity: Martina & Milagros */}
-        <HeroBranding />
+        {/* Brand identity: Martina & Milagros - Hero Card style */}
+        <HeroBranding
+          stage={currentStage}
+          remainingDays={remaining.days}
+        />
 
         {/* Dynamic Stage Header: Titles, Subtitles, and Degree Milestone */}
         <StageHeader
@@ -244,9 +249,17 @@ function App() {
           stage={currentStage}
         />
 
+        <DressCode />
+
         {/* Confirmation of Attendance (RSVP) */}
         <RsvpSection
           partyDateStr="19 de Diciembre de 2026"
+          martinaPhone={martinaPhone}
+          milagrosPhone={milagrosPhone}
+        />
+
+        {/* Music / Spotify Section directly below confirmation */}
+        <SpotifyMusicSection
           martinaPhone={martinaPhone}
           milagrosPhone={milagrosPhone}
         />
@@ -257,13 +270,13 @@ function App() {
             “La psicopedagogía no es solo una profesión, es la pasión por acompañar y potenciar el aprendizaje de cada persona.”
           </p>
           <div className="footer-signature">
-            <span>Con amor, Martina &amp; Milagros 💙</span>
+            <span>Con amor, Martina &amp; Milagros ✨🎓</span>
           </div>
         </footer>
       </main>
 
       {/* Floating Time Simulator & Verification Bar */}
-      <TimeSimulator
+      {/* <TimeSimulator
         examTime={examTime}
         setExamTime={setExamTime}
         partyTime={partyTime}
@@ -279,7 +292,7 @@ function App() {
         onResetRealTime={handleResetRealTime}
         isSimulating={simulationOffsetMs !== 0}
         simulatedStageDescription={simulatedDescription}
-      />
+      /> */}
     </div>
   );
 }

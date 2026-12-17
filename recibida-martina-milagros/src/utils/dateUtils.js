@@ -6,12 +6,14 @@
 // Default dates and contact numbers requested by the user
 export const DEFAULT_CONFIG = {
   examDate: '2026-12-18',
-  examTime: '12:00', // Default exam time (12:00 PM ART)
+  examTime: '17:00', // Viernes 18 de diciembre a las 17:00 hs
   partyDate: '2026-12-19',
-  partyTime: '21:30', // Default party time (9:30 PM ART)
+  partyTime: '21:30', // Sábado 19 de diciembre a las 21:30 hs
   offset: '-03:00',
   martinaPhone: '+54 9 2262 57-2405',
-  milagrosPhone: '+54 9 2262 57-2405' // Temporalmente el mismo número hasta tener el propio
+  milagrosPhone: '+54 9 2262 54-5623',
+  examLocation: 'Unidad Académica Cavagnaro, Calle 70 Nº 2753, Necochea',
+  partyLocation: 'Canchas de fútbol Pulsen, Necochea'
 };
 
 /**

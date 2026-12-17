@@ -1,9 +1,9 @@
 import confetti from 'canvas-confetti';
 
 /**
- * Palette inspired by Argentine sky blue (celeste), psychopedagogy celebration, and celebratory gold
+ * Palette inspired by warm beige, celebratory terracota, champagne, and gold
  */
-const CELESTE_PALETTE = ['#38bdf8', '#0284c7', '#7dd3fc', '#bae6fd', '#ffffff', '#fbbf24', '#f59e0b'];
+const CELESTE_PALETTE = ['#C07D5B', '#D49B7E', '#C9A84C', '#EDE0C4', '#FFFFFF', '#F5EFE6', '#E0C26D'];
 
 /**
  * Creates custom star and sparkles canvas confetti
@@ -27,7 +27,7 @@ export function fireCelesteCelebration() {
     particleCount: 50,
     spread: 120,
     origin: { y: 0.5 },
-    colors: ['#fbbf24', '#ffffff', '#38bdf8'],
+    colors: ['#C9A84C', '#EDE0C4', '#C07D5B', '#FFFFFF'],
     shapes: ['star'],
     scalar: 1.5
   });
@@ -95,7 +95,7 @@ export function firePartyCelebration() {
       ...defaults,
       particleCount,
       origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 },
-      colors: ['#fbbf24', '#f59e0b', '#38bdf8', '#ffffff']
+      colors: ['#C9A84C', '#C07D5B', '#EDE0C4', '#FFFFFF']
     });
   }, 350);
 }

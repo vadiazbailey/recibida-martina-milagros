@@ -3,34 +3,41 @@
   --font-serif: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
   --font-heading: 'Playfair Display', Georgia, serif;
 
-  /* Luminous & Joyful Palette (Celeste, Oro, Blanco Nácar, Azul Real) */
-  --bg-primary: #f0f7ff;
-  --bg-secondary: #e0effe;
-  --bg-card: rgba(255, 255, 255, 0.82);
-  --bg-card-hover: rgba(255, 255, 255, 0.95);
+  /* Elegant Beige Neutro & Terracota Palette */
+  --bg-primary: #F5EFE6;
+  --bg-secondary: #EDE0C4;
+  --bg-card: rgba(255, 251, 245, 0.94);
+  --bg-card-hover: rgba(255, 255, 255, 0.98);
 
-  --text-main: #0f172a;
-  --text-muted: #475569;
-  --text-dim: #64748b;
+  --text-main: #3B2A1A;
+  --text-muted: #7A5C45;
+  --text-dim: #9C7D65;
 
-  --accent-celeste: #0284c7;
-  --accent-celeste-light: #38bdf8;
-  --accent-celeste-soft: #e0f2fe;
-  --accent-celeste-glow: rgba(2, 132, 199, 0.22);
+  /* Terracota & Warm Accents */
+  --accent-terracota: #C07D5B;
+  --accent-terracota-light: #D49B7E;
+  --accent-terracota-soft: #F5EFE6;
+  --accent-terracota-glow: rgba(192, 125, 91, 0.25);
 
-  --accent-gold: #d97706;
-  --accent-gold-light: #f59e0b;
-  --accent-gold-soft: #fef3c7;
-  --accent-gold-glow: rgba(245, 158, 11, 0.25);
+  /* Legacy alias mapping for seamless compatibility */
+  --accent-celeste: #C07D5B;
+  --accent-celeste-light: #D49B7E;
+  --accent-celeste-soft: #F5EFE6;
+  --accent-celeste-glow: rgba(192, 125, 91, 0.22);
 
-  --border-subtle: rgba(2, 132, 199, 0.12);
-  --border-card: rgba(255, 255, 255, 0.85);
-  --border-highlight: rgba(2, 132, 199, 0.35);
-  --border-gold: rgba(217, 119, 6, 0.35);
+  --accent-gold: #C9A84C;
+  --accent-gold-light: #E0C26D;
+  --accent-gold-soft: #FFF8E7;
+  --accent-gold-glow: rgba(201, 168, 76, 0.25);
 
-  --shadow-card: 0 20px 45px -15px rgba(2, 132, 199, 0.12), 0 8px 20px -6px rgba(15, 23, 42, 0.06);
-  --shadow-card-hover: 0 25px 50px -12px rgba(2, 132, 199, 0.22), 0 10px 25px -5px rgba(15, 23, 42, 0.08);
-  --shadow-glow: 0 0 35px rgba(2, 132, 199, 0.2);
+  --border-subtle: rgba(192, 125, 91, 0.15);
+  --border-card: rgba(255, 251, 245, 0.92);
+  --border-highlight: rgba(192, 125, 91, 0.38);
+  --border-gold: rgba(201, 168, 76, 0.38);
+
+  --shadow-card: 0 20px 45px -15px rgba(192, 125, 91, 0.14), 0 8px 20px -6px rgba(59, 42, 26, 0.06);
+  --shadow-card-hover: 0 25px 50px -12px rgba(192, 125, 91, 0.22), 0 10px 25px -5px rgba(59, 42, 26, 0.08);
+  --shadow-glow: 0 0 35px rgba(192, 125, 91, 0.22);
 }
 
 * {

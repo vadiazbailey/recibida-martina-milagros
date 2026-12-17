@@ -26,11 +26,22 @@ export default function CountdownDisplay({
           {stage === 'EXAM' ? <Clock size={16} /> : <Calendar size={16} />}
         </span>
         <span className="pill-text">
-          {stage === 'EXAM' && `Fecha de Examen: ${targetDateLabel} a las ${targetTimeLabel}`}
-          {stage === 'PARTY' && `Fecha de la Fiesta: ${targetDateLabel} a las ${targetTimeLabel}`}
+          {stage === 'EXAM' && `Día del Final: ${targetDateLabel} — ${targetTimeLabel}`}
+          {stage === 'PARTY' && `Día de la Fiesta: ${targetDateLabel} — ${targetTimeLabel}`}
           {stage === 'PARTY_CELEBRATION' && `¡El evento se está celebrando ahora!`}
         </span>
-        <span className="pill-tz">Hora ARG (UTC-3)</span>
+        <span className="pill-tz">Necochea</span>
+      </div>
+
+      {/* Countdown Headline Question */}
+      <div className="countdown-headline">
+        <Sparkles size={16} className="countdown-sparkle" />
+        <span className="countdown-headline-text">
+          {stage === 'EXAM' && '¿CUÁNTO FALTA PARA RECIBIRSE?'}
+          {stage === 'PARTY' && '¿CUÁNTO FALTA PARA LA FIESTA?'}
+          {stage === 'PARTY_CELEBRATION' && '¡YA ESTAMOS DE FIESTA!'}
+        </span>
+        <Sparkles size={16} className="countdown-sparkle" />
       </div>
 
       {/* The 4 Units Grid */}

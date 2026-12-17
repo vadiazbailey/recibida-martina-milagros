@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Calendar, Clock, MapPin, Sparkles, CheckCircle2, Share2, PartyPopper } from 'lucide-react';
+import React from 'react';
+import { Calendar, Clock, MapPin, Navigation, PartyPopper } from 'lucide-react';
 import { formatSpanishDate } from '../utils/dateUtils';
 
 export default function EventDetails({
@@ -9,8 +9,6 @@ export default function EventDetails({
   partyTimeStr,
   stage
 }) {
-  const [copied, setCopied] = useState(false);
-
   // Helper to generate Google Calendar links
   const createGoogleCalendarUrl = (title, details, location, startTimeISO, endTimeISO) => {
     const formatDate = (date) => date.toISOString().replace(/-|:|\.\d\d\d/g, '');
@@ -25,37 +23,31 @@ export default function EventDetails({
 
   const examStart = new Date(examTimestamp);
   const examEnd = new Date(examTimestamp + 3 * 60 * 60 * 1000);
+  const examAddress = 'Unidad Académica Cavagnaro, Calle 70 Nº 2753, Necochea';
+  const examMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+    'Unidad Academica Cavagnaro Calle 70 2753 Necochea'
+  )}`;
+
   const examCalUrl = createGoogleCalendarUrl(
-    '🎓 Último Final: Martina & Milagros - Lic. en Psicopedagogía',
+    '🎓 Último Final: Martina & Milagros - Psicopedagogas',
     '¡Acompañanos con tu energía en el último examen final de nuestra carrera!',
-    'Facultad / Sede Universitaria',
+    examAddress,
     examStart,
     examEnd
   );
 
   const partyStart = new Date(partyTimestamp);
   const partyEnd = new Date(partyTimestamp + 6 * 60 * 60 * 1000);
+  const partyAddress = 'Canchas de fútbol Pulsen, Necochea';
+  const partyMapsUrl = 'https://maps.app.goo.gl/ruX5pBSchdg43nma7?g_st=aw';
+
   const partyCalUrl = createGoogleCalendarUrl(
     '🎉 Fiesta de Recibida: Martina & Milagros',
-    '¡Festejamos el título de Licenciadas en Psicopedagogía! Noche inolvidable.',
-    'Salón de Fiestas',
+    '¡Festejamos que somos Psicopedagogas! Cena y noche inolvidable en Canchas de fútbol Pulsen, Necochea. Por favor confirmar asistencia y llevar lo que vas a tomar.',
+    partyAddress,
     partyStart,
     partyEnd
   );
-
-  const handleShare = () => {
-    if (navigator.share) {
-      navigator.share({
-        title: 'Recibida Martina & Milagros',
-        text: '¡Vení a festejar nuestra recibida de Licenciadas en Psicopedagogía!',
-        url: window.location.href
-      }).catch(() => {});
-    } else {
-      navigator.clipboard.writeText(window.location.href);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2500);
-    }
-  };
 
   const scrollToRsvp = () => {
     const el = document.getElementById('confirmar-asistencia');
@@ -68,7 +60,7 @@ export default function EventDetails({
     <section className="events-section">
       <div className="section-header">
         <h3 className="section-title">CRONOGRAMA DE NUESTRO SUEÑO</h3>
-        <p className="section-subtitle">Dos momentos únicos que marcan el fin de una etapa y el comienzo de la celebración</p>
+        <p className="section-subtitle">Dos momentos únicos que marcan el fin de una etapa y el comienzo del festejo</p>
       </div>
 
       <div className="events-grid">
@@ -83,7 +75,7 @@ export default function EventDetails({
 
           <h4 className="event-name">El Último Final</h4>
           <p className="event-desc">
-            Rendimos la última materia para consagrarnos como Licenciadas en Psicopedagogía.
+            Rendimos la última materia para consagrarnos como Psicopedagogas.
           </p>
 
           <div className="event-meta-list">
@@ -97,19 +89,33 @@ export default function EventDetails({
             </div>
             <div className="event-meta-item">
               <MapPin size={18} className="meta-icon" />
-              <span>Sede Universitaria</span>
+              <div>
+                <strong>Unidad Académica Cavagnaro</strong>
+                <div className="event-address-sub">Calle 70 Nº 2753, Necochea</div>
+              </div>
             </div>
           </div>
 
-          <a
-            href={examCalUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-calendar"
-          >
-            <Calendar size={16} />
-            <span>Agendar Examen</span>
-          </a>
+          <div className="card-actions">
+            <a
+              href={examMapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-calendar btn-maps"
+            >
+              <Navigation size={16} />
+              <span>Cómo llegar</span>
+            </a>
+            <a
+              href={examCalUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-calendar"
+            >
+              <Calendar size={16} />
+              <span>Agendar</span>
+            </a>
+          </div>
         </div>
 
         {/* Card 2: La Gran Fiesta */}
@@ -123,7 +129,7 @@ export default function EventDetails({
 
           <h4 className="event-name">La Fiesta de Recibida</h4>
           <p className="event-desc">
-            Brindis, música, baile y celebración hasta que salga el sol junto a quienes más queremos.
+            Cena, brindis, música y celebración junto a quienes más queremos. ¡Te esperamos para festejar!
           </p>
 
           <div className="event-meta-list">
@@ -137,7 +143,12 @@ export default function EventDetails({
             </div>
             <div className="event-meta-item">
               <MapPin size={18} className="meta-icon" />
-              <span>Salón de Fiestas &amp; Eventos</span>
+              <div>
+                <strong>Canchas de fútbol Pulsen</strong>
+                <div className="event-address-sub">Necochea, Buenos Aires</div>
+                <div className="event-indication-tag">📍 ¡Se cambió el lugar de la cena! Tocá “Ver ubicación”</div>
+                <div className="event-indication-tag">🥂 Llevar lo que vas a tomar • Confirmar asistencia</div>
+              </div>
             </div>
           </div>
 
@@ -150,6 +161,15 @@ export default function EventDetails({
               <span>Confirmar Asistencia</span>
             </button>
             <a
+              href={partyMapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-calendar btn-maps"
+            >
+              <MapPin size={16} />
+              <span>Ver ubicación</span>
+            </a>
+            <a
               href={partyCalUrl}
               target="_blank"
               rel="noopener noreferrer"
@@ -159,13 +179,6 @@ export default function EventDetails({
               <Calendar size={16} />
               <span>Agendar</span>
             </a>
-            <button
-              onClick={handleShare}
-              className="btn-share"
-              title="Compartir invitación"
-            >
-              {copied ? <CheckCircle2 size={16} color="#0284c7" /> : <Share2 size={16} />}
-            </button>
           </div>
         </div>
       </div>

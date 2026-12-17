@@ -1,5 +1,5 @@
 import React from 'react';
-import { Award, Sparkles, PartyPopper, Heart } from 'lucide-react';
+import { Award, Sparkles, PartyPopper } from 'lucide-react';
 
 /**
  * Handles the titles, subtitles, and stage transition messaging
@@ -26,7 +26,7 @@ export default function StageHeader({ stage, hasAchievedDegree, isTransitioning 
 
         {stage === 'PARTY_CELEBRATION' && (
           <div className="stage-badge badge-celebration">
-            <PartyPopper size={16} className="badge-icon-celeste" />
+            <PartyPopper size={16} className="badge-icon-gold" />
             <span>¡LA FIESTA COMENZÓ!</span>
           </div>
         )}
@@ -50,22 +50,22 @@ export default function StageHeader({ stage, hasAchievedDegree, isTransitioning 
       <div className={`title-block ${isTransitioning ? 'title-morph' : ''}`}>
         {stage === 'EXAM' && (
           <>
-            <h1 className="main-title">
-              ¡LA META ESTÁ CADA VEZ MÁS CERCA!
-            </h1>
+            <h2 className="main-title">
+              El Último Paso Hacia el Título
+            </h2>
             <p className="main-subtitle">
-              Cuenta regresiva para convertirnos en Psicopedagogas.
+              Acompañanos en la cuenta regresiva hacia el examen final.
             </p>
           </>
         )}
 
         {stage === 'PARTY' && (
           <>
-            <h1 className="main-title party-title">
-              ¡LA FIESTA DE NUESTRA RECIBIDA!
-            </h1>
+            <h2 className="main-title party-title">
+              ¡A Festejar Nuestra Recibida!
+            </h2>
             <p className="main-subtitle">
-              El título se celebra una sola vez… ¡y queremos compartirlo con vos!
+              El título se celebra una sola vez en la vida… ¡y queremos vivirlo con vos!
             </p>
           </>
         )}
@@ -74,7 +74,7 @@ export default function StageHeader({ stage, hasAchievedDegree, isTransitioning 
           <div className="final-celebration-hero">
             <div className="celebration-burst-icon">🎉</div>
             <h1 className="final-party-title">
-              ¡HOY SE FESTEJA! MARTINA &amp; MILAGROS TE ESPERAN PARA UNA NOCHE INOLVIDABLE. 💙
+              ¡HOY SE FESTEJA! MARTINA &amp; MILAGROS TE ESPERAN PARA UNA NOCHE INOLVIDABLE. ✨
             </h1>
             <p className="final-party-sub">
               Gracias por acompañarnos en este hermoso camino académico y de vida. ¡A disfrutar la noche!

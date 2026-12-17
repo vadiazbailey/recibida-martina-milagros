@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { CheckCircle2, User, Users, Utensils, Music, MessageSquareHeart, PartyPopper, Phone } from 'lucide-react';
+import { CheckCircle2, User, Users, Music, MessageSquareHeart, PartyPopper, Phone, UserPlus } from 'lucide-react';
 import GraduationCapIcon from './GraduationCapIcon';
 import confetti from 'canvas-confetti';
 
@@ -29,17 +29,25 @@ function WhatsAppIcon({ size = 22, className = '' }) {
 export default function RsvpSection({
   partyDateStr = '19 de Diciembre de 2026',
   martinaPhone = '+54 9 2262 57-2405',
-  milagrosPhone = '+54 9 2262 57-2405'
+  milagrosPhone = '+54 9 2262 54-5623'
 }) {
   const [formData, setFormData] = useState({
     name: '',
     attending: 'yes',
-    companions: '0',
-    diet: 'ninguna',
-    dietOther: '',
+    companionsCount: 0,
+    companionsSelectValue: '0', // tracks the <select> value separately
+    // TEMPORALMENTE DESHABILITADO: menú y restricción alimentaria
+    // diet: 'Menú estándar',
+    // dietOther: '',
     song: '',
     message: ''
   });
+
+  // Custom number input shown when 'mas4' is selected
+  const [customCompanionsCount, setCustomCompanionsCount] = useState('');
+
+  // Array of companion details: { name: string }
+  const [companionsList, setCompanionsList] = useState([]);
 
   const [submittedTo, setSubmittedTo] = useState(null);
 
@@ -48,35 +56,85 @@ export default function RsvpSection({
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
+  const applyCompanionCount = (count) => {
+    setFormData((prev) => ({ ...prev, companionsCount: count }));
+    setCompanionsList((prev) => {
+      const newList = [];
+      for (let i = 0; i < count; i++) {
+        newList.push(prev[i] || { name: '' });
+      }
+      return newList;
+    });
+  };
+
+  const handleCompanionsCountChange = (e) => {
+    const val = e.target.value;
+    setFormData((prev) => ({ ...prev, companionsSelectValue: val }));
+    if (val === 'mas4') {
+      setCustomCompanionsCount('');
+      setFormData((prev) => ({ ...prev, companionsSelectValue: 'mas4', companionsCount: 0 }));
+      setCompanionsList([]);
+    } else {
+      const count = parseInt(val, 10) || 0;
+      setCustomCompanionsCount('');
+      applyCompanionCount(count);
+    }
+  };
+
+  const handleCustomCompanionsChange = (e) => {
+    const raw = e.target.value.replace(/[^0-9]/g, '');
+    setCustomCompanionsCount(raw);
+    const count = parseInt(raw, 10) || 0;
+    applyCompanionCount(count);
+  };
+
+  const handleCompanionFieldChange = (index, field, value) => {
+    setCompanionsList((prev) => {
+      const updated = [...prev];
+      updated[index] = { ...updated[index], [field]: value };
+      return updated;
+    });
+  };
+
   const sanitizePhone = (phone) => {
     return phone.replace(/\D/g, '');
   };
 
   const generateMessageText = (targetGraduate) => {
     const greeting = targetGraduate === 'martina'
-      ? '¡Hola Martina! 🎓💙'
-      : '¡Hola Milagros! 🎓💙';
+      ? '¡Hola Martina! 🎓✨'
+      : '¡Hola Milagros! 🎓✨';
 
     const attendanceText = formData.attending === 'yes'
       ? '¡SÍ, VOY A ESTAR AHÍ PARA FESTEJAR! 🎉🥂'
       : 'Lamentablemente no voy a poder asistir 😢';
 
-    const companionsText = formData.attending === 'yes'
-      ? (formData.companions === '0' ? 'Voy solo/a' : `Voy con +${formData.companions} acompañante(s)`)
-      : 'No aplica';
+    // TEMPORALMENTE DESHABILITADO: menú titular
+    // const mainDietText = formData.diet === 'otra' ? (formData.dietOther || 'Otra especificación') : formData.diet;
 
-    const dietText = formData.diet === 'otra' ? formData.dietOther : formData.diet;
+    let companionsTextBlock = [];
+    if (formData.attending === 'yes') {
+      if (formData.companionsCount === 0) {
+        companionsTextBlock.push('👥 *Acompañantes:* Voy solo/a');
+      } else {
+        companionsTextBlock.push(`👥 *Acompañante(s) (${formData.companionsCount}):*`);
+        companionsList.forEach((comp, idx) => {
+          const compName = comp.name.trim() || `Acompañante #${idx + 1}`;
+          companionsTextBlock.push(`  • ${compName}`);
+        });
+      }
+    }
 
     return [
       greeting,
       '🎓 *CONFIRMACIÓN DE ASISTENCIA - FIESTA DE RECIBIDA*',
-      '💙 *Licenciadas en Psicopedagogía*',
+      '✨ *Psicopedagogas*',
       '━━━━━━━━━━━━━━━━━━━━━━',
       `👤 *Nombre:* ${formData.name}`,
       `✨ *Asistencia:* ${attendanceText}`,
       ...(formData.attending === 'yes' ? [
-        `👥 *Acompañantes:* ${companionsText}`,
-        `🍽️ *Preferencia de menú:* ${dietText}`,
+        // TEMPORALMENTE DESHABILITADO: `🍽️ *Menú titular:* ${mainDietText}`,
+        ...companionsTextBlock,
         formData.song ? `🎵 *Tema infaltable:* ${formData.song}` : null
       ] : []),
       formData.message ? `💌 *Mensaje:* "${formData.message}"` : null,
@@ -91,16 +149,27 @@ export default function RsvpSection({
       return;
     }
 
+    // If companions are added, verify their names
+    if (formData.attending === 'yes' && formData.companionsCount > 0) {
+      const hasEmptyCompanionName = companionsList.some((comp) => !comp.name.trim());
+      if (hasEmptyCompanionName) {
+        const proceed = window.confirm(
+          'Hay acompañantes sin nombre y apellido completo. ¿Deseás enviar la confirmación de todas formas?'
+        );
+        if (!proceed) return;
+      }
+    }
+
     const rawNumber = target === 'martina' ? martinaPhone : milagrosPhone;
     const cleanNumber = sanitizePhone(rawNumber);
     const message = generateMessageText(target);
     const encodedMessage = encodeURIComponent(message);
 
     confetti({
-      particleCount: 70,
-      spread: 80,
+      particleCount: 75,
+      spread: 85,
       origin: { y: 0.8 },
-      colors: ['#38bdf8', '#0284c7', '#fbbf24', '#ffffff']
+      colors: ['#C07D5B', '#C9A84C', '#EDE0C4', '#ffffff']
     });
 
     setSubmittedTo(target);
@@ -124,8 +193,20 @@ export default function RsvpSection({
           </div>
           <h3 className="rsvp-title">¿Nos acompañás a festejar?</h3>
           <p className="rsvp-subtitle">
-            El título se celebra una sola vez en la vida. Completá tus datos y elegí a quién avisarle tu confirmación directamente por WhatsApp.
+            El título se celebra una sola vez en la vida. Como el lugar se abona por persona, te pedimos por favor que nos confirmes tu asistencia. Completá tus datos y elegí a quién avisarle por WhatsApp.
           </p>
+
+          <div className="rsvp-important-note" role="note">
+            <p>
+              <strong>📍 Nuevo lugar de la cena:</strong> Canchas de fútbol Pulsen, Necochea.
+            </p>
+            <p>
+              <strong>💛 Confirmación:</strong> Como el lugar se cobra por persona, necesitamos tu confirmación para poder organizarnos mejor.
+            </p>
+            <p>
+              <strong>🥂 Bebida:</strong> ¡Por favor recordá llevar lo que vas a tomar!
+            </p>
+          </div>
         </div>
 
         {submittedTo && (
@@ -143,7 +224,7 @@ export default function RsvpSection({
           <div className="form-group">
             <label htmlFor="name" className="form-label">
               <User size={16} />
-              <span>Nombre y Apellido *</span>
+              <span>Tu Nombre y Apellido *</span>
             </label>
             <input
               type="text"
@@ -204,58 +285,119 @@ export default function RsvpSection({
           {/* Conditional fields if attending */}
           {formData.attending === 'yes' && (
             <>
-              {/* Companions */}
-              <div className="form-group">
-                <label htmlFor="companions" className="form-label">
-                  <Users size={16} />
-                  <span>¿Vas con acompañantes?</span>
-                </label>
-                <select
-                  id="companions"
-                  name="companions"
-                  value={formData.companions}
-                  onChange={handleChange}
-                  className="form-select"
-                >
-                  <option value="0">Voy solo/a</option>
-                  <option value="1">+1 Acompañante</option>
-                  <option value="2">+2 Acompañantes</option>
-                  <option value="3">+3 Acompañantes</option>
-                  <option value="4">+4 o más</option>
-                </select>
-              </div>
-
-              {/* Dietary requirements */}
+              {/* TEMPORALMENTE DESHABILITADO: Menú especial / Restricción alimentaria del titular
               <div className="form-group">
                 <label htmlFor="diet" className="form-label">
                   <Utensils size={16} />
-                  <span>Menú especial / Restricción alimentaria</span>
+                  <span>Tu menú especial / Restricción alimentaria</span>
                 </label>
-                <select
-                  id="diet"
-                  name="diet"
-                  value={formData.diet}
-                  onChange={handleChange}
-                  className="form-select"
-                >
+                <select id="diet" name="diet" value={formData.diet} onChange={handleChange} className="form-select">
                   <option value="Menú estándar">Menú estándar (sin restricciones)</option>
                   <option value="Celíaco (Sin TACC)">Celíaco / Sin TACC</option>
                   <option value="Vegetariano">Vegetariano</option>
                   <option value="Vegano">Vegano</option>
                   <option value="otra">Otra especificación...</option>
                 </select>
-
                 {formData.diet === 'otra' && (
-                  <input
-                    type="text"
-                    name="dietOther"
-                    value={formData.dietOther}
-                    onChange={handleChange}
-                    placeholder="Detallá tu restricción alimentaria"
-                    className="form-input form-input-sub"
-                  />
+                  <input type="text" name="dietOther" value={formData.dietOther} onChange={handleChange}
+                    placeholder="Detallá tu restricción alimentaria" className="form-input form-input-sub" />
                 )}
               </div>
+              */}
+
+              {/* Companions Count Selection */}
+              <div className="form-group">
+                <label htmlFor="companionsCount" className="form-label">
+                  <Users size={16} />
+                  <span>¿Vas con acompañante?</span>
+                </label>
+                <select
+                  id="companionsCount"
+                  name="companionsCount"
+                  value={formData.companionsSelectValue}
+                  onChange={handleCompanionsCountChange}
+                  className="form-select"
+                >
+                  <option value="0">Voy solo/a</option>
+                  <option value="1">Voy con 1 acompañante</option>
+                  <option value="2">Voy con 2 acompañantes</option>
+                  <option value="3">Voy con 3 acompañantes</option>
+                  <option value="4">Voy con 4 acompañantes</option>
+                  <option value="mas4">Más de 4... (indicar cantidad)</option>
+                </select>
+
+                {/* Custom number input shown when "más de 4" is selected */}
+                {formData.companionsSelectValue === 'mas4' && (
+                  <div className="custom-companions-input-wrap">
+                    <input
+                      type="number"
+                      min="5"
+                      max="30"
+                      value={customCompanionsCount}
+                      onChange={handleCustomCompanionsChange}
+                      placeholder="Ej: 6"
+                      className="form-input custom-companions-input"
+                      aria-label="Cantidad exacta de acompañantes"
+                    />
+                    {customCompanionsCount && parseInt(customCompanionsCount) >= 5 && (
+                      <p className="custom-companions-hint">
+                        Vas con {customCompanionsCount} acompañantes — se generarán los campos a continuación.
+                      </p>
+                    )}
+                  </div>
+                )}
+              </div>
+
+              {/* COMPANION DETAILS CARDS — solo nombre y apellido */}
+              {formData.companionsCount > 0 && (
+                <div className="companions-details-container">
+                  <div className="companions-details-title">
+                    <UserPlus size={16} />
+                    <span>Datos de {formData.companionsCount === 1 ? 'tu acompañante' : 'tus acompañantes'}</span>
+                  </div>
+
+                  {companionsList.map((companion, index) => (
+                    <div key={index} className="companion-entry-card">
+                      <div className="companion-card-header">
+                        <span className="companion-badge-number">Acompañante #{index + 1}</span>
+                      </div>
+
+                      <div className="form-group">
+                        <label className="companion-field-label">Nombre y Apellido *</label>
+                        <input
+                          type="text"
+                          value={companion.name}
+                          onChange={(e) => handleCompanionFieldChange(index, 'name', e.target.value)}
+                          placeholder="Nombre y Apellido"
+                          className="form-input companion-input"
+                          required
+                        />
+                      </div>
+
+                      {/* TEMPORALMENTE DESHABILITADO: Menú / Restricción por acompañante
+                      <div className="form-group">
+                        <label className="companion-field-label">Restricción alimentaria / Menú</label>
+                        <select value={companion.diet}
+                          onChange={(e) => handleCompanionFieldChange(index, 'diet', e.target.value)}
+                          className="form-select companion-select">
+                          <option value="Menú estándar">Menú estándar (sin restricciones)</option>
+                          <option value="Celíaco (Sin TACC)">Celíaco / Sin TACC</option>
+                          <option value="Vegetariano">Vegetariano</option>
+                          <option value="Vegano">Vegano</option>
+                          <option value="otra">Otra especificación...</option>
+                        </select>
+                        {companion.diet === 'otra' && (
+                          <input type="text" value={companion.dietOther}
+                            onChange={(e) => handleCompanionFieldChange(index, 'dietOther', e.target.value)}
+                            placeholder="Detallá la restricción del acompañante"
+                            className="form-input form-input-sub" />
+                        )}
+                      </div>
+                      */}
+                    </div>
+                  ))}
+                </div>
+              )}
 
               {/* Song request */}
               <div className="form-group">
